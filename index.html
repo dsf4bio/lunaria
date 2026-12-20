@@ -943,6 +943,32 @@
     }
 
     /* ==============================================================
+       GUIDE PER CATEGORIA (usato anche dalle pagine generate da strumenti/genera-guide.mjs)
+       ============================================================== */
+    .breadcrumb { margin: 0 0 20px; font-size: 0.85rem; color: var(--c-muted); }
+    .breadcrumb a { text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .guide-hero { padding-block: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 40px); }
+    .guide-hero h1 { margin: 0 0 16px; font-family: var(--font-serif, inherit); font-weight: 500; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    .guide-lead { max-width: 62ch; margin: 0; font-size: 1.1rem; color: var(--c-muted); }
+    .guide-narrow { max-width: 760px; }
+    .guide-body { padding-bottom: clamp(40px, 6vw, 72px); }
+    .guide-body h2 { margin: 0 0 20px; }
+    .guide-steps { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 18px; }
+    .guide-steps li { counter-increment: passo; position: relative; padding: 20px 22px 20px 64px; background: var(--c-card); border: 1px solid var(--c-line); border-radius: 16px; }
+    .guide-steps li::before { content: counter(passo); position: absolute; left: 20px; top: 18px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--c-rose); font-weight: 600; font-size: 0.9rem; }
+    .guide-steps strong { display: block; margin-bottom: 4px; }
+    .guide-steps span { color: var(--c-muted); }
+    .guide-note { margin: 24px 0 0; padding: 16px 20px; border-radius: 14px; background: var(--c-sage); font-size: 0.92rem; }
+    .guide-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .guide-links a { display: block; height: 100%; padding: 20px; background: var(--c-card); border: 1px solid var(--c-line); border-radius: 16px; text-decoration: none; }
+    .guide-links a:hover { border-color: var(--c-rose-deep); }
+    .guide-links strong { display: block; margin-bottom: 4px; }
+    .guide-links span { font-size: 0.9rem; color: var(--c-muted); }
+    .guides { padding-bottom: clamp(56px, 8vw, 96px); }
+    .guides .section-head { margin-bottom: 28px; }
+
+    /* ==============================================================
        9. SEZIONE EDITORIALE
        ============================================================== */
     .editorial { padding-bottom: clamp(72px, 9vw, 120px); }
@@ -1409,6 +1435,7 @@
       <nav class="nav" aria-label="Navigazione principale">
         <ul>
           <li><a href="#prodotti">Prodotti</a></li>
+          <li><a href="#guide">Guide</a></li>
           <li><a href="#filosofia">La filosofia</a></li>
           <li><a href="#informazioni">Informazioni</a></li>
         </ul>
@@ -1570,6 +1597,27 @@
 
         <!-- Descrizione condivisa dai pulsanti di affiliazione (lettori di schermo) -->
         <p class="visually-hidden" id="affiliate-hint">Apre la pagina del prodotto su Amazon.it in una nuova scheda. Link di affiliazione.</p>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE PER CATEGORIA ============ -->
+    <section class="guides" id="guide" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Guide</p>
+            <h2 class="section-title" id="guides-title">Come scegliere, categoria per categoria</h2>
+          </div>
+        </div>
+        <ul class="guide-links">
+          <li><a href="/cura-della-pelle"><strong>Cura della pelle</strong><span>Routine viso, protezione solare e strumenti: da dove cominciare.</span></a></li>
+          <li><a href="/cura-dei-capelli"><strong>Cura dei capelli</strong><span>Shampoo, maschere e oli: come scegliere per il tuo tipo di capello.</span></a></li>
+          <li><a href="/styling-capelli"><strong>Styling capelli</strong><span>Phon, piastre e ferri: temperatura, larghezza e cura dei capelli.</span></a></li>
+          <li><a href="/profumi"><strong>Profumi</strong><span>Famiglie olfattive, concentrazione e come comprare online.</span></a></li>
+          <li><a href="/ciclo-mestruale-e-comfort"><strong>Ciclo mestruale e comfort</strong><span>Fascia, borsa dell'acqua calda e termoforo: come sceglierli e usarli.</span></a></li>
+          <li><a href="/sonno-e-relax"><strong>Sonno e relax</strong><span>Cuscini, coperte ponderate, mascherine e rumore bianco.</span></a></li>
+          <li><a href="/benessere-quotidiano"><strong>Benessere quotidiano</strong><span>Massaggiatori, tappetino yoga e accessori per muoverti meglio.</span></a></li>
+        </ul>
       </div>
     </section>
 
